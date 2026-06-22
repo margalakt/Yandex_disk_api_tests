@@ -1,14 +1,14 @@
 import requests
 
 
-class DiskClient:
+class DiskClient: # client for the Yandex Disk API
     def __init__(self, base_url, headers):
         self.base_url = base_url
         self.headers = headers
 
     def get_disk_info(self):
         return requests.get(
-            f"{self.base_url}/",
+            self.base_url,
             headers=self.headers,
         )
 
@@ -26,23 +26,19 @@ class DiskClient:
             params={"path": path},
         )
 
-    def copy_resource(self, from_path, to_path, overwrite=False):
+    def copy_resource(self, from_path, to_path):
         return requests.post(
             f"{self.base_url}/resources/copy",
             headers=self.headers,
             params={
                 "from": from_path,
                 "path": to_path,
-                "overwrite": str(overwrite).lower(),
             },
         )
 
-    def delete_resource(self, path, permanently=False):
+    def delete_resource(self, path):
         return requests.delete(
             f"{self.base_url}/resources",
             headers=self.headers,
-            params={
-                "path": path,
-                "permanently": str(permanently).lower(),
-            },
+            params={"path": path},
         )
